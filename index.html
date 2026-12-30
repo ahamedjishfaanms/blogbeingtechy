@@ -48,8 +48,11 @@
      GOOGLE ADSENSE — site verification + auto ads script
      ============================================================ -->
 <meta name="google-adsense-account" content="ca-pub-6780480728242580">
-<!-- AdSense's script itself is NOT loaded here — it's injected only after
-     cookie consent, by the cookie-consent script near the end of <body>. -->
+<!-- AdSense. Ad requests stay paused until the visitor accepts cookies;
+     the cookie-consent script near the end of <body> resumes them. -->
+<script>(window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 1;</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6780480728242580"
+     crossorigin="anonymous"></script>
 
 
 <!-- ============================================================
@@ -502,8 +505,8 @@
 
 <!-- ============ COOKIE CONSENT BANNER ============
      Shown until the visitor accepts or declines. Accepting is what
-     actually injects the AdSense script (see the script block near the
-     end of <body>) — nothing ad-related loads before that. -->
+     actually resumes AdSense ad requests (see the script block near the
+     end of <body>) — no ad is requested before that. -->
 <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie notice">
   <div class="wrap">
     <p>We use cookies for basic analytics and to show ads via Google AdSense. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
@@ -1547,13 +1550,12 @@ try{
 </script>
 
 <!-- ============================================================
-     COOKIE CONSENT + DEFERRED ADSENSE LOADING
+     COOKIE CONSENT + PAUSED AD REQUESTS
      ------------------------------------------------------------
-     The adsbygoogle.js script tag is NOT in <head> on this page — it's
-     only injected here, and only after the visitor accepts. Until then,
-     no ad-related request or cookie is set. Declining hides the ad
-     slots and never loads the script for that visit. The choice is
-     remembered in localStorage so the banner doesn't reappear.
+     adsbygoogle.js loads in <head> with ad requests paused. They are
+     resumed here only after the visitor accepts. Declining hides the
+     ad slots and leaves requests paused. The choice is remembered in
+     localStorage so the banner doesn't reappear.
      ============================================================ -->
 <script>
 (function(){
@@ -1561,14 +1563,8 @@ try{
   function getConsent(){ try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } }
   function setConsent(v){ try{ localStorage.setItem(CONSENT_KEY, v); }catch(e){} }
 
-  function loadAdsenseScript(){
-    if (document.getElementById('adsbygoogle-js')) return;
-    var s = document.createElement('script');
-    s.id = 'adsbygoogle-js';
-    s.async = true;
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6780480728242580';
-    s.crossOrigin = 'anonymous';
-    document.head.appendChild(s);
+  function resumeAds(){
+    (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
   function hideAdSlots(){
@@ -1578,7 +1574,7 @@ try{
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
-    loadAdsenseScript();
+    resumeAds();
   } else if (consent === 'declined'){
     hideAdSlots();
   } else if (banner){
@@ -1588,7 +1584,7 @@ try{
   document.getElementById('cookieAccept').addEventListener('click', function(){
     setConsent('accepted');
     if (banner) banner.style.display = 'none';
-    loadAdsenseScript();
+    resumeAds();
   });
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');

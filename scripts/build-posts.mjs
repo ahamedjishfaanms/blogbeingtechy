@@ -155,8 +155,11 @@ ${cover ? `<meta property="og:image" content="${cover}">\n` : ''}<meta name="twi
 <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>
 
 <meta name="google-adsense-account" content="ca-pub-6780480728242580">
-<!-- AdSense's script itself is NOT loaded here — it's injected only after
-     cookie consent, by the cookie-consent script near the end of <body>. -->
+<!-- AdSense. Ad requests stay paused until the visitor accepts cookies;
+     the cookie-consent script near the end of <body> resumes them. -->
+<script>(window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 1;</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6780480728242580"
+     crossorigin="anonymous"></script>
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2314171C'/%3E%3Ccircle cx='32' cy='32' r='7' fill='%23E8A33D'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%234FB0C6' stroke-width='3' stroke-dasharray='4 6'/%3E%3C/svg%3E">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -362,14 +365,8 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   function getConsent(){ try{ return localStorage.getItem(CONSENT_KEY); }catch(e){ return null; } }
   function setConsent(v){ try{ localStorage.setItem(CONSENT_KEY, v); }catch(e){} }
 
-  function loadAdsenseScript(){
-    if (document.getElementById('adsbygoogle-js')) return;
-    var s = document.createElement('script');
-    s.id = 'adsbygoogle-js';
-    s.async = true;
-    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6780480728242580';
-    s.crossOrigin = 'anonymous';
-    document.head.appendChild(s);
+  function resumeAds(){
+    (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
   function hideAdSlots(){
@@ -379,7 +376,7 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
-    loadAdsenseScript();
+    resumeAds();
   } else if (consent === 'declined'){
     hideAdSlots();
   } else if (banner){
@@ -389,7 +386,7 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   document.getElementById('cookieAccept').addEventListener('click', function(){
     setConsent('accepted');
     if (banner) banner.style.display = 'none';
-    loadAdsenseScript();
+    resumeAds();
   });
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
