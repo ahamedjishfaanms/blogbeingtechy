@@ -75,8 +75,6 @@
 
   .callout{ background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--signal); border-radius:var(--radius); padding:16px 20px; margin:20px 0; font-size:14.5px; color:var(--text-muted); }
 
-  .ad-slot{ margin:36px 0; padding:14px; border:1px dashed var(--line); border-radius:var(--radius); text-align:center; }
-  .ad-slot::before{ content:'ADVERTISEMENT'; display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--text-muted); margin-bottom:8px; }
 
   footer{ padding:32px 0; border-top:1px solid var(--line); text-align:center; font-family:var(--font-mono); font-size:11px; color:var(--text-muted); }
   footer a{ color:var(--text-muted); }
@@ -183,9 +181,6 @@
       <p>You can also use our <a href="contact.html">Contact page</a>.</p>
     </div>
 
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000007" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
   </article>
 </main>
 
@@ -203,7 +198,6 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
 </script>
 
 <script>
@@ -216,17 +210,11 @@ try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
-  function hideAdSlots(){
-    document.querySelectorAll('.ad-slot').forEach(function(el){ el.style.display = 'none'; });
-  }
-
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
     resumeAds();
-  } else if (consent === 'declined'){
-    hideAdSlots();
-  } else if (banner){
+  } else if (consent !== 'declined' && banner){
     banner.style.display = 'flex';
   }
 
@@ -238,7 +226,6 @@ try{ (window.adsbygoogle = window.adsbygoogle || []).push({}); }catch(e){}
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
     if (banner) banner.style.display = 'none';
-    hideAdSlots();
   });
 })();
 </script>

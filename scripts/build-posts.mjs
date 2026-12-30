@@ -221,8 +221,6 @@ ${cover ? `<meta property="og:image" content="${cover}">\n` : ''}<meta name="twi
   .content blockquote{ border-left:3px solid var(--accent); padding-left:18px; color:var(--text-muted); margin:22px 0; font-style:italic; }
   .content ul, .content ol{ margin:0 0 22px 22px; }
   .content li{ margin-bottom:8px; }
-  .ad-slot{ margin:36px 0; padding:14px; border:1px dashed var(--line); border-radius:var(--radius); text-align:center; }
-  .ad-slot::before{ content:'ADVERTISEMENT'; display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--text-muted); margin-bottom:8px; }
   .tags{ display:flex; gap:8px; margin-top:36px; flex-wrap:wrap; }
   .tags a{ font-family:var(--font-mono); font-size:11.5px; padding:6px 12px; border:1px solid var(--line); border-radius:100px; color:var(--text-muted); }
   .tags a:hover{ color:var(--accent); border-color:var(--accent); }
@@ -296,17 +294,9 @@ ${cover ? `<meta property="og:image" content="${cover}">\n` : ''}<meta name="twi
     ${shareRow()}
     ${cover ? `<div class="cover"><img src="${cover}" alt="${title}" width="1200" height="675" loading="eager"></div>` : ''}
 
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000002" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
     <div class="content">${post.content || `<p>${escapeHtml(post.excerpt || '')}</p>`}</div>
 
     ${shareRow('bottom')}
-
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000003" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
 
     ${post.tags && post.tags.length ? `<div class="tags">${post.tags.map((t) => `<a href="../index.html#grid">#${escapeHtml(t)}</a>`).join('')}</div>` : ''}
   </article>
@@ -331,7 +321,6 @@ ${cover ? `<meta property="og:image" content="${cover}">\n` : ''}<meta name="twi
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({})); }catch(e){}
 
 /* This static page is what Google indexes and what gets shared. It stays
    fully readable with JavaScript off. The two bits below are progressive
@@ -369,17 +358,11 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
-  function hideAdSlots(){
-    document.querySelectorAll('.ad-slot').forEach(function(el){ el.style.display = 'none'; });
-  }
-
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
     resumeAds();
-  } else if (consent === 'declined'){
-    hideAdSlots();
-  } else if (banner){
+  } else if (consent !== 'declined' && banner){
     banner.style.display = 'flex';
   }
 
@@ -391,7 +374,6 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
     if (banner) banner.style.display = 'none';
-    hideAdSlots();
   });
 })();
 </script>

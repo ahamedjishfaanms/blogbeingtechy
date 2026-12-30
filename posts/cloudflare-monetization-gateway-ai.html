@@ -88,8 +88,6 @@
   .content blockquote{ border-left:3px solid var(--accent); padding-left:18px; color:var(--text-muted); margin:22px 0; font-style:italic; }
   .content ul, .content ol{ margin:0 0 22px 22px; }
   .content li{ margin-bottom:8px; }
-  .ad-slot{ margin:36px 0; padding:14px; border:1px dashed var(--line); border-radius:var(--radius); text-align:center; }
-  .ad-slot::before{ content:'ADVERTISEMENT'; display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--text-muted); margin-bottom:8px; }
   .tags{ display:flex; gap:8px; margin-top:36px; flex-wrap:wrap; }
   .tags a{ font-family:var(--font-mono); font-size:11.5px; padding:6px 12px; border:1px solid var(--line); border-radius:100px; color:var(--text-muted); }
   .tags a:hover{ color:var(--accent); border-color:var(--accent); }
@@ -182,10 +180,6 @@
     </div>
     <div class="cover"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=800" alt="Cloudflare Introduces Monetization Gateway for AI Agents" width="1200" height="675" loading="eager"></div>
 
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000002" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
     <div class="content"><p>Cloudflare has officially opened the waitlist for its highly anticipated Monetization Gateway. This new infrastructure is built on the x402 protocol, designed to let payments happen automatically as part of a normal web request — no checkout page, no account signup, no human clicking "pay" in the loop at all.</p>
 <h2>What x402 actually is</h2>
 <p>The name comes from HTTP status code 402: "Payment Required" — a response code that has existed in the HTTP specification since the 1990s but was never standardized into something browsers or servers actually implemented. x402, originally developed by Coinbase and now being built into infrastructure like Cloudflare's, finally gives that status code a real job: when a server wants payment before handing over a resource, it responds with 402 and a small, machine-readable set of instructions describing how much is owed, in what currency (typically a stablecoin, to avoid volatile pricing), and where to send it. The client — increasingly an AI agent rather than a person with a browser — pays, attaches proof of payment to a retried request, and gets the resource back, all within a second or two and without a human ever seeing a payment screen.</p>
@@ -229,10 +223,6 @@
       </button>
     </div>
 
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000003" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
     <div class="tags"><a href="../index.html#grid">#CLOUDFLARE</a><a href="../index.html#grid">#WEB</a><a href="../index.html#grid">#MONETIZATION</a><a href="../index.html#grid">#AI</a></div>
   </article>
 
@@ -268,7 +258,6 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({})); }catch(e){}
 
 /* This static page is what Google indexes and what gets shared. It stays
    fully readable with JavaScript off. The two bits below are progressive
@@ -306,17 +295,11 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
-  function hideAdSlots(){
-    document.querySelectorAll('.ad-slot').forEach(function(el){ el.style.display = 'none'; });
-  }
-
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
     resumeAds();
-  } else if (consent === 'declined'){
-    hideAdSlots();
-  } else if (banner){
+  } else if (consent !== 'declined' && banner){
     banner.style.display = 'flex';
   }
 
@@ -328,7 +311,6 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
     if (banner) banner.style.display = 'none';
-    hideAdSlots();
   });
 })();
 </script>

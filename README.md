@@ -63,11 +63,11 @@ After publishing (or editing) a post, either wait for the next scheduled run of 
 Both pages already include:
 - The verification meta tag: `<meta name="google-adsense-account" content="ca-pub-6780480728242580">`
 - The AdSense loader script in `<head>`
-- Three ad slots on the homepage (top banner, in-feed) and two in every article (below the header, mid-article) — each marked with a dashed border and "ADVERTISEMENT" label so they're clearly disclosed, which keeps things AdSense-policy-friendly.
+- No fixed ad slots: placement is handled by AdSense **Auto ads**. Ad requests stay paused until the visitor accepts cookies
 
 **Before ads actually serve**, you need to:
 1. Upload `ads.txt` to your domain root so it's reachable at `https://beingtechy.org/ads.txt` — it already contains your line: `google.com, pub-6780480728242580, DIRECT, f08c47fec0942fa0`. (Double-check after every deploy — some hosts have served this as `ads_1.txt` or under a subfolder in the past, which AdSense will not recognize.)
-2. In your AdSense account, create real ad units and swap the placeholder `data-ad-slot="0000000000"` etc. values in the HTML for your actual slot IDs.
+2. In your AdSense account, go to Ads, edit beingtechy.org and turn on **Auto ads**.
 3. Get the site approved in AdSense (Sites → Add site → beingtechy.org) — this can take a few days.
 
 ### If AdSense rejects the site for "Low value content"

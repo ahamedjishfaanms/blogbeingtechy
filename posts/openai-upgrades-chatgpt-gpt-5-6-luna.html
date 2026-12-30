@@ -88,8 +88,6 @@
   .content blockquote{ border-left:3px solid var(--accent); padding-left:18px; color:var(--text-muted); margin:22px 0; font-style:italic; }
   .content ul, .content ol{ margin:0 0 22px 22px; }
   .content li{ margin-bottom:8px; }
-  .ad-slot{ margin:36px 0; padding:14px; border:1px dashed var(--line); border-radius:var(--radius); text-align:center; }
-  .ad-slot::before{ content:'ADVERTISEMENT'; display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em; color:var(--text-muted); margin-bottom:8px; }
   .tags{ display:flex; gap:8px; margin-top:36px; flex-wrap:wrap; }
   .tags a{ font-family:var(--font-mono); font-size:11.5px; padding:6px 12px; border:1px solid var(--line); border-radius:100px; color:var(--text-muted); }
   .tags a:hover{ color:var(--accent); border-color:var(--accent); }
@@ -182,10 +180,6 @@
     </div>
     <div class="cover"><img src="https://images.unsplash.com/photo-1682687220742-aba13b6e50ba" alt="OpenAI Upgrades ChatGPT to GPT-5.6 Luna: Faster, Smarter, and Better" width="1200" height="675" loading="eager"></div>
 
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000002" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
     <div class="content"><p>OpenAI has made GPT-5.6 Luna the new default model behind ChatGPT, a change that reaches the app without any setting to toggle or tier to upgrade — the kind of silent swap that's become OpenAI's standard way of rolling out model updates since the earliest GPT-4 revisions.</p>
 <h2>Why "default model" updates matter more than they sound</h2>
 <p>Model upgrades that ship as the invisible default are easy to undersell, but they're the update that actually touches the most users. A new named flagship model announced with fanfare often launches to a small percentage of users; a default-model swap on ChatGPT's free and Plus tiers reaches the full user base immediately, with zero adoption friction.</p>
@@ -217,10 +211,6 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5"/></svg>
         <span class="copied-tip">Copied!</span>
       </button>
-    </div>
-
-    <div class="ad-slot">
-      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-6780480728242580" data-ad-slot="0000000003" data-ad-format="auto" data-full-width-responsive="true"></ins>
     </div>
 
     <div class="tags"><a href="../index.html#grid">#OpenAI</a><a href="../index.html#grid">#ChatGPT</a><a href="../index.html#grid">#GPT-5.6 Luna</a><a href="../index.html#grid">#Artificial Intelligence</a><a href="../index.html#grid">#AI update</a><a href="../index.html#grid">#Tech News</a><a href="../index.html#grid">#ChatGPT upgrade</a></div>
@@ -258,7 +248,6 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle = window.adsbygoogle || []).push({})); }catch(e){}
 
 /* This static page is what Google indexes and what gets shared. It stays
    fully readable with JavaScript off. The two bits below are progressive
@@ -296,17 +285,11 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
-  function hideAdSlots(){
-    document.querySelectorAll('.ad-slot').forEach(function(el){ el.style.display = 'none'; });
-  }
-
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
     resumeAds();
-  } else if (consent === 'declined'){
-    hideAdSlots();
-  } else if (banner){
+  } else if (consent !== 'declined' && banner){
     banner.style.display = 'flex';
   }
 
@@ -318,7 +301,6 @@ try{ document.querySelectorAll('.adsbygoogle').forEach(() => (window.adsbygoogle
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
     if (banner) banner.style.display = 'none';
-    hideAdSlots();
   });
 })();
 </script>

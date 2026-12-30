@@ -282,22 +282,6 @@
     .fs-counter{ top:12px; right:12px; }
   }
 
-  /* ============ AD SLOTS ============ */
-  .ad-slot{
-    margin:40px 0; padding:14px; border:1px dashed var(--line); border-radius:var(--radius);
-    text-align:center; position:relative;
-  }
-  .ad-slot::before{
-    content:'ADVERTISEMENT';
-    display:block; font-family:var(--font-mono); font-size:10px; letter-spacing:.14em;
-    color:var(--text-muted); margin-bottom:8px;
-  }
-  .ad-slot ins{ min-height:90px; }
-  /* Before AdSense has approved ads to serve, an "auto"/"fluid" unit still
-     reserves its full box but paints nothing — on this site's dark theme
-     that reads as a plain black gap. Once Google marks the slot unfilled,
-     collapse it instead of leaving a blank rectangle. */
-  .ad-slot:has(ins[data-ad-status="unfilled"]){ display:none; }
 
   /* ============ SECTION LABEL ============ */
   .section-label{
@@ -688,16 +672,6 @@
     </div>
   </section>
   <!-- SSR:FEATURE:END -->
-
-  <!-- Ad slot: top banner, sits below the hero, above content -->
-  <div class="ad-slot">
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-6780480728242580"
-      data-ad-slot="0000000000"
-      data-ad-format="auto"
-      data-full-width-responsive="true"></ins>
-  </div>
 
   <div id="grid">
     <div class="section-label">Latest posts</div>
@@ -1183,16 +1157,6 @@
   <!-- SSR:GRID:END -->
   </div>
 
-  <!-- Ad slot: in-feed, sits under the first row of posts -->
-  <div class="ad-slot">
-    <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-6780480728242580"
-      data-ad-slot="0000000001"
-      data-ad-format="fluid"
-      data-ad-layout-key="-6t+ed+2i-1n-4w"></ins>
-  </div>
-
   <section class="strip">
     <div>
       <h4>Get the signal in your inbox</h4>
@@ -1519,12 +1483,6 @@ async function logPageView(){
 loadPosts();
 logPageView();
 
-// AdSense: push each ad unit once the DOM is ready
-try{
-  document.querySelectorAll('.adsbygoogle').forEach(() => {
-    (window.adsbygoogle = window.adsbygoogle || []).push({});
-  });
-}catch(e){ console.warn('AdSense not yet available:', e); }
 </script>
 
 
@@ -1553,8 +1511,8 @@ try{
      COOKIE CONSENT + PAUSED AD REQUESTS
      ------------------------------------------------------------
      adsbygoogle.js loads in <head> with ad requests paused. They are
-     resumed here only after the visitor accepts. Declining hides the
-     ad slots and leaves requests paused. The choice is remembered in
+     resumed here only after the visitor accepts. Declining
+     leaves requests paused, so no ads show. The choice is remembered in
      localStorage so the banner doesn't reappear.
      ============================================================ -->
 <script>
@@ -1567,17 +1525,11 @@ try{
     (window.adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 0;
   }
 
-  function hideAdSlots(){
-    document.querySelectorAll('.ad-slot').forEach(function(el){ el.style.display = 'none'; });
-  }
-
   var banner = document.getElementById('cookieBanner');
   var consent = getConsent();
   if (consent === 'accepted'){
     resumeAds();
-  } else if (consent === 'declined'){
-    hideAdSlots();
-  } else if (banner){
+  } else if (consent !== 'declined' && banner){
     banner.style.display = 'flex';
   }
 
@@ -1589,7 +1541,6 @@ try{
   document.getElementById('cookieDecline').addEventListener('click', function(){
     setConsent('declined');
     if (banner) banner.style.display = 'none';
-    hideAdSlots();
   });
 })();
 </script>
